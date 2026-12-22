@@ -13,7 +13,7 @@
       property="og:description"
       content="Open-source sign-in for your apps, running in your own Cloudflare account."
     />
-    <meta property="og:image" content="https://authflared.github.io/images/console.png" />
+    <meta property="og:image" content="https://authflared.github.io/images/overview.png" />
     <meta property="og:url" content="https://authflared.github.io/" />
     <meta name="theme-color" content="#2b2fdc" />
     <link rel="icon" type="image/png" href="images/icon.png" />
@@ -176,7 +176,7 @@
         max-width: 36em;
       }
 
-      /* The logo's speed lines, running into the sign-in page */
+      /* The logo's speed lines, running into the console */
       .lines i {
         position: absolute;
         height: 30px;
@@ -205,189 +205,18 @@
         }
       }
 
-      /* The sign-in page visitors can restyle. A picture made of plain elements: there is nothing to type into. */
-      .demo {
+      /* The real console, large enough to read, running off the edge of the page */
+      .shot {
         position: relative;
-        --accent: #171717;
-        --page: #f5f5f6;
-        --card: #fff;
-        --text: #171717;
-        --muted: #5c5f66;
-        --edge: #d9d9de;
+        width: max(100%, 960px);
       }
-      .demo.dark {
-        --page: #0e0e10;
-        --card: #1a1a1e;
-        --text: #f3f3f4;
-        --muted: #a3a6ad;
-        --edge: #3b3b43;
-      }
-      .screen {
+      .shot img {
         position: relative;
-        display: grid;
-        grid-template-columns: 1fr;
-        min-height: 448px;
-        overflow: hidden;
-        border-radius: 20px;
-        background: var(--page);
-        color: var(--text);
-        box-shadow: 0 30px 70px rgb(10 8 80 / 0.4);
-        transition: background 0.25s;
-      }
-      .photo {
-        display: none;
-        align-content: end;
-        padding: 28px;
-        color: #fff;
-        font-size: 24px;
-        line-height: 1.15;
-        font-weight: 700;
-        background:
-          radial-gradient(120% 70% at 20% 10%, var(--sky), transparent 60%), linear-gradient(160deg, #3f3ad8, #17124f);
-      }
-      .photo-left .screen,
-      .photo-right .screen {
-        grid-template-columns: 0.8fr 1fr;
-      }
-      .photo-left .photo,
-      .photo-right .photo {
-        display: grid;
-      }
-      .photo-right .photo {
-        order: 2;
-      }
-      .mock {
-        align-self: center;
-        justify-self: center;
-        width: min(100% - 40px, 348px);
-        padding: 30px 28px;
-        border: 1px solid var(--edge);
-        border-radius: 12px;
-        background: var(--card);
-        font-size: 14px;
-        line-height: 1.4;
-        transition: background 0.25s;
-      }
-      .photo-left .mock,
-      .photo-right .mock {
-        border-color: transparent;
-        background: transparent;
-        padding-inline: 8px;
-      }
-      .mock b {
         display: block;
-      }
-      .mock .brand {
-        text-align: center;
-        color: var(--muted);
-        font-weight: 600;
-      }
-      .mock .title {
-        margin-top: 14px;
-        text-align: center;
-        font-size: 25px;
-        letter-spacing: -0.02em;
-      }
-      .mock .lede {
-        display: block;
-        margin-bottom: 20px;
-        text-align: center;
-        color: var(--muted);
-      }
-      .mock .label {
-        margin: 14px 0 6px;
-        font-size: 13px;
-        font-weight: 600;
-      }
-      .mock .box {
-        display: flex;
-        align-items: center;
-        height: 42px;
-        padding: 0 12px;
-        border: 1px solid var(--edge);
-        border-radius: 8px;
-        color: var(--muted);
-      }
-      .mock .press {
-        display: grid;
-        place-items: center;
-        height: 44px;
-        margin-top: 20px;
-        border-radius: 8px;
-        background: var(--accent);
-        color: #fff;
-        font-weight: 600;
-        transition: background 0.25s;
-      }
-      .dark .mock .press.plain {
-        background: #f3f3f4;
-        color: #111;
-      }
-      .controls {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 14px 28px;
-        margin-top: 20px;
-      }
-      .controls fieldset {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        margin: 0;
-        padding: 0;
-        border: 0;
-      }
-      .controls legend {
-        float: left;
-        margin-right: 8px;
-        padding: 0;
-        font-size: 15px;
-        font-weight: 600;
-      }
-      .controls label {
-        position: relative;
-        display: grid;
-        place-items: center;
-        min-width: 32px;
-        min-height: 32px;
-        cursor: pointer;
-      }
-      .controls input {
-        position: absolute;
-        inset: 0;
         width: 100%;
-        height: 100%;
-        margin: 0;
-        opacity: 0;
-        cursor: pointer;
-      }
-      .controls span {
-        padding: 4px 13px;
-        border-radius: 99px;
-        font-size: 15px;
-        font-weight: 500;
-      }
-      .controls .dot {
-        width: 26px;
-        height: 26px;
-        padding: 0;
-        background: var(--c);
-        border: 2px solid rgb(255 255 255 / 0.55);
-      }
-      .controls input:checked + span {
-        background: #fff;
-        color: var(--blue);
-      }
-      .controls input:checked + .dot {
-        background: var(--c);
-        border-color: #fff;
-        box-shadow:
-          0 0 0 3px var(--blue),
-          0 0 0 5px #fff;
-      }
-      .controls input:focus-visible + span {
-        outline: 3px solid var(--sky);
-        outline-offset: 4px;
+        height: auto;
+        border-radius: 16px;
+        box-shadow: 0 30px 70px rgb(10 8 80 / 0.4);
       }
 
       /* What it does */
@@ -534,17 +363,8 @@
           flex: 1 1 100%;
           justify-content: center;
         }
-        .photo-left .screen,
-        .photo-right .screen {
-          grid-template-columns: minmax(0, 1fr);
-          grid-template-rows: 96px 1fr;
-        }
-        .photo-right .photo {
-          order: 0;
-        }
-        .photo {
-          padding: 18px 22px;
-          font-size: 19px;
+        .shot {
+          width: 680px;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -553,11 +373,6 @@
         }
         .lines i {
           animation: none;
-        }
-        .screen,
-        .mock,
-        .mock .press {
-          transition: none;
         }
       }
     </style>
@@ -590,63 +405,15 @@
             <a href="#roadmap">see the roadmap</a> before you rely on it.
           </p>
         </div>
-        <div class="demo" id="demo">
+        <div class="shot">
           <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div
-            class="screen"
-            role="img"
-            aria-label="Example of the sign-in page your users see, in the style chosen below"
-          >
-            <div class="photo">Good to see you again</div>
-            <div class="mock">
-              <b class="brand">Acme</b>
-              <b class="title">Sign in</b>
-              <span class="lede">to continue to <strong>Acme Dashboard</strong></span>
-              <b class="label">Email</b><span class="box">you@company.com</span> <b class="label">Password</b
-              ><span class="box"></span>
-              <span class="press plain" id="press">Sign in</span>
-            </div>
-          </div>
-          <form class="controls" id="controls" aria-label="Try the sign-in page design">
-            <fieldset>
-              <legend>Color</legend>
-              <label
-                ><input type="radio" name="color" value="#171717" aria-label="Black" checked /><span
-                  class="dot"
-                  style="--c: #171717"
-                ></span
-              ></label>
-              <label
-                ><input type="radio" name="color" value="#0b7a4b" aria-label="Green" /><span
-                  class="dot"
-                  style="--c: #0b7a4b"
-                ></span
-              ></label>
-              <label
-                ><input type="radio" name="color" value="#c2410c" aria-label="Orange" /><span
-                  class="dot"
-                  style="--c: #c2410c"
-                ></span
-              ></label>
-              <label
-                ><input type="radio" name="color" value="#be185d" aria-label="Pink" /><span
-                  class="dot"
-                  style="--c: #be185d"
-                ></span
-              ></label>
-            </fieldset>
-            <fieldset>
-              <legend>Mode</legend>
-              <label><input type="radio" name="mode" value="light" checked /><span>Light</span></label>
-              <label><input type="radio" name="mode" value="dark" /><span>Dark</span></label>
-            </fieldset>
-            <fieldset>
-              <legend>Image</legend>
-              <label><input type="radio" name="layout" value="" checked /><span>None</span></label>
-              <label><input type="radio" name="layout" value="photo-left" /><span>Left</span></label>
-              <label><input type="radio" name="layout" value="photo-right" /><span>Right</span></label>
-            </fieldset>
-          </form>
+          <img
+            src="images/overview.png"
+            width="2560"
+            height="1600"
+            fetchpriority="high"
+            alt="The Authflared admin console: a realm with its users, recent sign-ins and connected apps"
+          />
         </div>
       </div>
     </header>
@@ -695,11 +462,11 @@
       <section class="console" aria-label="Admin console">
         <div class="wrap">
           <img
-            src="images/console.png"
-            width="1920"
-            height="1200"
+            src="images/audit-log.png"
+            width="2560"
+            height="1600"
             loading="lazy"
-            alt="The admin console, showing a realm's users, events and connected apps"
+            alt="The audit log in the admin console, showing who signed in, to which app, and one wrong password"
           />
           <p>The admin console is built in. Everything it does is also in the documented admin API.</p>
         </div>
@@ -792,17 +559,5 @@
         </nav>
       </div>
     </footer>
-    <script>
-      const demo = document.getElementById("demo");
-      const controls = document.getElementById("controls");
-      const apply = () => {
-        const { color, mode, layout } = Object.fromEntries(new FormData(controls));
-        demo.className = ["demo", mode === "dark" ? "dark" : "", layout].filter(Boolean).join(" ");
-        demo.style.setProperty("--accent", color);
-        document.getElementById("press").classList.toggle("plain", color === "#171717");
-      };
-      controls.addEventListener("change", apply);
-      apply(); // the browser may restore earlier choices when someone comes back
-    </script>
   </body>
 </html>
